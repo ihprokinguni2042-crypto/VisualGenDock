@@ -21,17 +21,21 @@ python -m visualgendock
 
 ## Verification
 
-41 tests passed. The opt-in Diffusers inference test was skipped without the optional inference environment. The packaged desktop and the QML smoke test opened successfully.
+41 tests passed in the base environment. The remaining opt-in test passed
+separately on CPU with PyTorch 2.16.0+cpu, Diffusers 0.38.0, Transformers
+4.57.6 and Accelerate 1.16.0. The test constructs a tiny random-weight
+Stable Diffusion pipeline locally, then executes text-to-image, image-to-image
+and inpainting without a model download. This checks execution, not output quality. The packaged desktop and the QML smoke test opened successfully.
 
 SafeTensors header validation, queue and cancellation, simulated model calls, real FFmpeg encoding and FFprobe inspection, QML theme and gallery tests, and a built wheel opened in isolation.
 
 ## Known limits
 
-No full diffusion inference or GPU execution was verified. The optional runtime was unavailable. A real local SD 1.5 file was classified as a checkpoint without runnable configuration. Supported families still require matching local configuration, codecs, weights and sufficient memory.
+Full-size checkpoints, GPU execution and real video model inference remain unverified. See [the current Pillow advisory](../SECURITY.md) before enabling inference. A real local SD 1.5 file was classified as a checkpoint without runnable configuration. Supported families still require matching local configuration, codecs, weights and sufficient memory.
 
 ## Next work
 
-- [ ] Run the opt-in real inference suite and maintain tested model, GPU and driver combinations with memory measurements.
+- [ ] Maintain tested model, GPU and driver combinations with memory measurements.
 - [ ] Add per-family memory estimates, resumable jobs, finer cancellation and additional validated adapters.
 - [ ] Expand gallery metadata controls, model diagnostics and accessible keyboard navigation.
 

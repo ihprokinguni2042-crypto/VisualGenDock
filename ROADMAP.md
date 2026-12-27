@@ -2,7 +2,7 @@
 
 ## After the 0.1.0 preview
 
-- [ ] Run the opt-in real inference suite and maintain tested model, GPU and driver combinations with memory measurements.
+- [ ] Maintain tested model, GPU and driver combinations with memory measurements.
 - [ ] Add per-family memory estimates, resumable jobs, finer cancellation and additional validated adapters.
 - [ ] Expand gallery metadata controls, model diagnostics and accessible keyboard navigation.
 

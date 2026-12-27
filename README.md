@@ -30,10 +30,19 @@ Discovery and inference are separate. A SafeTensors file alone may lack the arch
 ## Verify
 
 ```sh
+python -m pip install "pillow>=13"
 python -m unittest discover -s tests -v
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python -m visualgendock --smoke-test
 ```
 
+With the optional inference packages installed, exercise the three image
+modes on a small locally initialized CPU model:
+
+```sh
+VGEN_INFERENCE_TESTS=1 HF_HUB_OFFLINE=1 python -m unittest discover -s tests -p test_images_inference.py
+```
+
+The [Pillow advisory](SECURITY.md) is still open. Review it before using the optional stack.
 See [CI](.github/workflows/ci.yml) for the clean build and dependency checks.
 
 ## Project information
