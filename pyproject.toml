@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visualgendock"
+version = "0.1.0"
+description = "A desktop workspace for local image and video generation"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+readme = "README.md"
+dependencies = ["PySide6>=6.8,<7"]
+
+[project.optional-dependencies]
+inference = [
+    "accelerate>=1.2",
+    "diffusers>=0.35.1,<1",
+    "peft>=0.14",
+    "pillow>=10",
+    "safetensors>=0.4.5",
+    "sentencepiece>=0.2",
+    "torch>=2.5",
+    "transformers>=4.49,<5",
+    "protobuf>=3.20",
+]
+
+[project.scripts]
+visualgendock = "visualgendock.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+visualgendock = ["qml/*.qml"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible problem with VisualGenDock
+body:
+  - type: markdown
+    attributes:
+      value: Use SECURITY.md for vulnerabilities. Remove private data from all examples.
+  - type: input
+    id: platform
+    attributes:
+      label: Version or revision, OS and runtime
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps using synthetic data
+      description: "Use synthetic model headers or a small, locally licensed model. Exercise cancellation, offline startup and missing dependencies. Describe the backend and the hardware you actually tested."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
