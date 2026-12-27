@@ -301,6 +301,14 @@ class ImageGenerationTests(unittest.TestCase):
         self.pipeline.calls.append(("vae", (path, options)))
         return "local vae"
 
+    def test_rejects_signed_integer_sources_and_masks(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "integer.tiff"
+            Image.new("I", (4, 4), 42).save(source)
+            for mask in (True, False):
+                with self.assertRaisesRegex(images.ImageError, "Signed 32-bit"):
+                    images._image_input(source, (4, 4), mask=mask)
+
     def test_saves_png_and_reproducibility_metadata(self) -> None:
         updates = []
         output = images.generate(self.request, lambda percent, _: updates.append(percent), Event())

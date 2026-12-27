@@ -198,6 +198,8 @@ def _read_source(path: Path) -> Any:
 
     try:
         with Image.open(path, formats=("PNG", "JPEG", "WEBP")) as image:
+            if image.mode == "I":
+                raise VideoError("Signed 32-bit input images are unsupported")
             if getattr(image, "is_animated", False):
                 raise VideoError("Use a still PNG, JPEG, or WebP image")
             if image.width * image.height > 16_777_216:

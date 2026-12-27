@@ -21,7 +21,7 @@ python -m visualgendock
 
 ## Verification
 
-Forty tests passed. The opt-in Diffusers inference test was skipped without the optional inference environment. The packaged desktop and the QML smoke test opened successfully.
+41 tests passed. The opt-in Diffusers inference test was skipped without the optional inference environment. The packaged desktop and the QML smoke test opened successfully.
 
 SafeTensors header validation, queue and cancellation, simulated model calls, real FFmpeg encoding and FFprobe inspection, QML theme and gallery tests, and a built wheel opened in isolation.
 

@@ -160,6 +160,8 @@ def _image_input(path: Path, size: tuple[int, int], *, mask: bool = False) -> An
         raise ImageError(f"Missing local {'mask' if mask else 'image'} file: {path.name}")
     try:
         with Image.open(path, formats=list(_IMAGE_FORMATS)) as opened:
+            if opened.mode == "I":
+                raise ImageError("Signed 32-bit input images are unsupported")
             if opened.width * opened.height > 4096**2:
                 raise ImageError("The source image exceeds the 16-megapixel input limit")
             if getattr(opened, "n_frames", 1) != 1:
